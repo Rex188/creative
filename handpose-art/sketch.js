@@ -123,9 +123,9 @@ function setup() {
 function draw() {
   if (annotateCooldown > 0) annotateCooldown -= 16;
 
-  // 先画阴影层，再画永久层
-  image(shadowPg, 0, 0);
+  // 先画永久层，再画阴影层（阴影需在最上层才能可见）
   image(pg, 0, 0);
+  image(shadowPg, 0, 0);
 
   if (!handActive || latestLandmarks.length === 0) {
     fill(0, 12); noStroke(); textAlign(CENTER, BOTTOM); textSize(10);
